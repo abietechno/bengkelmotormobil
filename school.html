@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SekolahOS — SaaS manajemen sekolah SMP & SMA. Data siswa, SPP, kurikulum guru, inventaris ATK, dan PPDB online dalam satu platform." />
+    <title>SekolahOS — Sistem Manajemen Sekolah SMP & SMA Modern</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind v4 Browser -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            /* Traveloka Blue palette — primary = #0194F3 */
+            --color-brand-50:  #EFF8FF;
+            --color-brand-100: #DBEEFE;
+            --color-brand-200: #BAE0FD;
+            --color-brand-300: #7CC8FB;
+            --color-brand-400: #36AAF6;
+            --color-brand-500: #0194F3;  /* Traveloka blue — primary */
+            --color-brand-600: #0770CD;
+            --color-brand-700: #0A5BA6;
+            --color-brand-800: #0F4C89;
+            --color-brand-900: #0B335C;
+
+            /* Platinum & neutrals */
+            --color-platinum-50:  #F8FAFC;
+            --color-platinum-100: #F1F5F9;
+            --color-platinum-200: #E2E8F0;
+            --color-platinum-300: #CBD5E1;
+
+            --color-ink-900: #0F172A;
+            --color-ink-700: #334155;
+            --color-ink-500: #64748B;
+
+            --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui;
+            --font-sans: "Inter", ui-sans-serif, system-ui;
+        }
+        body { font-family: var(--font-sans); color: var(--color-ink-900); background: #FFFFFF; }
+        h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+        .bg-dots {
+            background-image: radial-gradient(rgba(1,148,243,0.18) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+        .bg-grid {
+            background-image:
+              linear-gradient(rgba(1,148,243,0.07) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(1,148,243,0.07) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glow {
+            box-shadow: 0 30px 80px -20px rgba(1,148,243,0.4);
+        }
+        .reveal { opacity: 0; transform: translateY(16px); transition: all .7s ease; }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-white antialiased">
+
+<!-- ============== NAVBAR ============== -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-platinum-200">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+            <span class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/30">
+                <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </span>
+            <span class="font-display font-bold text-xl tracking-tight">SekolahOS</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-700">
+            <a href="#fitur" class="hover:text-brand-600 transition">Fitur</a>
+            <a href="#unggulan" class="hover:text-brand-600 transition">Unggulan</a>
+            <a href="#cara-kerja" class="hover:text-brand-600 transition">Cara Kerja</a>
+            <a href="#harga" class="hover:text-brand-600 transition">Harga</a>
+            <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="#" class="hidden sm:inline-flex text-sm font-semibold text-ink-700 px-4 py-2 hover:text-brand-600 transition">Masuk</a>
+            <a href="#cta" class="inline-flex items-center gap-1.5 text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white px-4 py-2.5 rounded-full shadow-sm shadow-brand-500/30 transition">
+                Coba Gratis
+                <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="relative overflow-hidden bg-white">
+    <div class="absolute inset-0 bg-grid opacity-50"></div>
+    <div class="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-brand-200/40 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-32 w-[420px] h-[420px] rounded-full bg-brand-100/60 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-20 pb-24 lg:pt-28 lg:pb-32">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+                <span class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-xs font-semibold px-3 py-1.5 rounded-full border border-brand-100">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                    PPDB 2026 Sudah Dibuka — Daftar Online Lebih Cepat
+                </span>
+                <h1 class="mt-5 text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] text-ink-900">
+                    Kelola sekolah SMP & SMA
+                    <span class="text-brand-500">tanpa repot.</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-ink-700/80 max-w-2xl leading-relaxed">
+                    Data siswa, pembayaran SPP, kurikulum guru, inventaris ATK, sampai PPDB online — semua di satu platform cloud yang aman, modern, dan mudah dipakai.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a href="#cta" class="inline-flex justify-center items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3.5 rounded-full glow transition">
+                        Mulai 30 Hari Gratis
+                        <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#cara-kerja" class="inline-flex justify-center items-center gap-2 bg-white border border-platinum-200 hover:border-brand-300 text-ink-900 font-semibold px-6 py-3.5 rounded-full transition shadow-sm">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Lihat Demo 90 Detik
+                    </a>
+                </div>
+
+                <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-ink-500">
+                    <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tanpa kartu kredit</div>
+                    <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Setup 10 menit</div>
+                    <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Pendampingan onboarding</div>
+                </div>
+            </div>
+
+            <!-- Hero Mockup -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative mx-auto max-w-md">
+                    <div class="absolute -inset-6 bg-gradient-to-br from-brand-200/60 to-brand-500/10 rounded-[36px] blur-2xl"></div>
+                    <div class="relative bg-white border border-platinum-200 rounded-3xl shadow-2xl shadow-brand-500/10 p-5">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <div class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Dashboard</div>
+                                <div class="font-display font-bold text-xl">SMA Negeri 7 👋</div>
+                            </div>
+                            <div class="w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-sm">S7</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div class="bg-brand-50 rounded-2xl p-4">
+                                <div class="text-[11px] font-medium text-brand-700">Total Siswa Aktif</div>
+                                <div class="font-display font-bold text-2xl text-ink-900 mt-1">1.248</div>
+                                <div class="text-[11px] text-brand-700 mt-1">▲ 12 baru bulan ini</div>
+                            </div>
+                            <div class="bg-platinum-100 rounded-2xl p-4">
+                                <div class="text-[11px] font-medium text-ink-700/70">SPP Tertagih</div>
+                                <div class="font-display font-bold text-2xl text-ink-900 mt-1">94%</div>
+                                <div class="text-[11px] text-ink-500 mt-1">76 menunggak</div>
+                            </div>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-3 p-3 rounded-xl border border-platinum-200 hover:border-brand-300 transition">
+                                <div class="w-9 h-9 rounded-lg bg-brand-500 text-white flex items-center justify-center text-xs font-bold">XII</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-semibold truncate">Kelas XII IPA 2 — Rapor selesai</div>
+                                    <div class="text-[11px] text-ink-500">Wali kelas: Bu Sari · 36 siswa</div>
+                                </div>
+                                <div class="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-1 rounded-full">✓ Done</div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl border border-platinum-200">
+                                <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs font-bold">XI</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-semibold truncate">PR Matematika dikumpulkan</div>
+                                    <div class="text-[11px] text-ink-500">28/34 siswa · Pak Adi</div>
+                                </div>
+                                <div class="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full">⏱ 82%</div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl border border-platinum-200">
+                                <div class="w-9 h-9 rounded-lg bg-sky-500 text-white flex items-center justify-center text-xs font-bold">PPDB</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-semibold truncate">Pendaftar baru hari ini</div>
+                                    <div class="text-[11px] text-ink-500">12 calon siswa · 3 menunggu verifikasi</div>
+                                </div>
+                                <div class="text-[11px] font-semibold text-sky-600 bg-sky-50 px-2 py-1 rounded-full">+12</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating mobile -->
+                    <div class="hidden md:block absolute -left-12 -bottom-10 w-44 bg-brand-900 rounded-[28px] p-2 shadow-2xl rotate-[-6deg]">
+                        <div class="bg-white rounded-[22px] p-3">
+                            <div class="text-[10px] font-semibold text-brand-600">PORTAL GURU</div>
+                            <div class="font-display font-bold text-sm mt-1">Tugas Hari Ini</div>
+                            <div class="mt-2 space-y-1.5">
+                                <div class="text-[10px] bg-brand-50 text-brand-800 rounded-md px-2 py-1">✓ Input nilai XII IPA 2</div>
+                                <div class="text-[10px] bg-amber-50 text-amber-800 rounded-md px-2 py-1">⏱ Koreksi PR XI IPS</div>
+                                <div class="text-[10px] bg-platinum-100 text-ink-700 rounded-md px-2 py-1">○ Rapat kurikulum 14:00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== TRUST / STATS ============== -->
+<section class="border-y border-platinum-200 bg-platinum-50">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">100+</div>
+                <div class="text-sm text-ink-500 mt-1">Sekolah target nasional</div>
+            </div>
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">50rb+</div>
+                <div class="text-sm text-ink-500 mt-1">Kapasitas siswa terkelola</div>
+            </div>
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">99.9%</div>
+                <div class="text-sm text-ink-500 mt-1">Uptime di Cloudflare</div>
+            </div>
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">24/7</div>
+                <div class="text-sm text-ink-500 mt-1">Akses cloud, dari mana saja</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FITUR UTAMA ============== -->
+<section id="fitur" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>FITUR LENGKAP
+            </div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">
+                Semua kebutuhan sekolah modern,
+                <span class="text-brand-500">dalam satu platform.</span>
+            </h2>
+            <p class="mt-4 text-ink-500 text-lg">Dari administrasi siswa sampai PPDB online. Tanpa instalasi, tanpa server sendiri.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- 1. Data Siswa -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Data Siswa Lengkap</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Profil siswa SMP & SMA, biodata orang tua, riwayat akademik, foto, dan dokumen — semua tersimpan rapi dan mudah dicari.</p>
+            </div>
+            <!-- 2. SPP -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Pembayaran SPP & Iuran</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Tagihan otomatis per kelas dan jenjang. Laporan tunggakan real-time, kuitansi digital, dan pengingat ke wali murid.</p>
+            </div>
+            <!-- 3. Kurikulum -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Kurikulum & Tugas Guru</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Mata pelajaran, RPP, materi, dan tugas tertata per jenjang SMP/SMA. Guru bisa upload, siswa bisa kumpul digital.</p>
+            </div>
+            <!-- 4. Inventaris -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">ATK & Inventaris Sekolah</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Pantau stok ATK siswa dan barang inventaris sekolah. Catat pengadaan, peminjaman, dan stok keluar dengan rapi.</p>
+            </div>
+            <!-- 5. Multi User -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Multi-User Guru & Admin</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Login terpisah untuk admin, guru, wali kelas, dan tata usaha. Hak akses sesuai peran, data tetap aman.</p>
+            </div>
+            <!-- 6. PPDB -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">PPDB Online</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Form pendaftaran online untuk calon siswa. Verifikasi berkas, pengumuman lulus, sampai daftar ulang — semua paperless.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FITUR UNGGULAN ============== -->
+<section id="unggulan" class="relative py-24 lg:py-32 bg-gradient-to-b from-white via-brand-50 to-white overflow-hidden">
+    <div class="absolute inset-0 bg-dots opacity-50"></div>
+    <div class="absolute -top-40 right-0 w-[600px] h-[600px] rounded-full bg-brand-200/30 blur-3xl"></div>
+    <div class="absolute -bottom-20 left-0 w-[500px] h-[500px] rounded-full bg-brand-100/40 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-white border border-brand-100 px-3 py-1.5 rounded-full shadow-sm">
+                ⭐ FITUR ANDALAN
+            </div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight text-ink-900">
+                Yang bikin SekolahOS
+                <span class="text-brand-500">jadi pilihan utama.</span>
+            </h2>
+        </div>
+
+        <div class="mt-16 grid lg:grid-cols-2 gap-6">
+            <!-- Big card 1: PPDB Online -->
+            <div class="lg:row-span-2 relative bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 rounded-3xl p-8 lg:p-10 overflow-hidden text-white">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="absolute inset-0 bg-dots opacity-20"></div>
+                <div class="relative">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        PPDB ONLINE
+                    </div>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold mt-6 leading-tight">Penerimaan siswa baru, jadi paperless.</h3>
+                    <p class="mt-4 text-white/90 leading-relaxed">Calon siswa daftar dari rumah, upload berkas, ikut tes online, dan terima pengumuman digital. Tim PPDB tinggal verifikasi dari satu dashboard.</p>
+                    <div class="mt-8 grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-white/15 backdrop-blur rounded-2xl p-4 border border-white/20">
+                            <div class="font-display font-bold text-2xl">10x</div>
+                            <div class="text-[11px] text-white/80 mt-1">Lebih cepat</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur rounded-2xl p-4 border border-white/20">
+                            <div class="font-display font-bold text-2xl">0</div>
+                            <div class="text-[11px] text-white/80 mt-1">Antrian fisik</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur rounded-2xl p-4 border border-white/20">
+                            <div class="font-display font-bold text-2xl">100%</div>
+                            <div class="text-[11px] text-white/80 mt-1">Transparan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white border border-platinum-200 rounded-3xl p-8 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5 ring-1 ring-brand-100">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-ink-900">Pembayaran Otomatis</h3>
+                <p class="mt-3 text-ink-500 leading-relaxed">Wali murid bayar SPP via transfer atau e-wallet, status langsung update ke dashboard. Bendahara tidak perlu input manual lagi.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white border border-platinum-200 rounded-3xl p-8 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5 ring-1 ring-brand-100">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-ink-900">Edge Network Cloudflare</h3>
+                <p class="mt-3 text-ink-500 leading-relaxed">Berjalan di 300+ data center global. Akses dashboard cepat dari sekolah maupun rumah, tanpa lag walau jam sibuk.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== CARA KERJA ============== -->
+<section id="cara-kerja" class="py-24 lg:py-32 bg-platinum-50">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">
+                🚀 MUDAH DIPAKAI
+            </div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Tiga langkah, sekolah siap digital.</h2>
+            <p class="mt-4 text-ink-500 text-lg">Tidak perlu programmer, tidak perlu server. Hari ini daftar, besok mulai pakai.</p>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-3 gap-6 relative">
+            <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-brand-200 to-transparent"></div>
+
+            <div class="relative bg-white border border-platinum-200 rounded-3xl p-8 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xl shadow-lg shadow-brand-500/30">1</div>
+                <h3 class="font-display text-xl font-bold mt-5">Daftarkan Sekolah</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Isi profil sekolah, jenjang (SMP/SMA/keduanya), dan jumlah kelas. Selesai dalam 5 menit.</p>
+            </div>
+            <div class="relative bg-white border border-platinum-200 rounded-3xl p-8 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xl shadow-lg shadow-brand-500/30">2</div>
+                <h3 class="font-display text-xl font-bold mt-5">Import Data Siswa & Guru</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Upload file Excel siswa & guru, atau input manual. Tim kami bantu migrasi data dari sistem lama.</p>
+            </div>
+            <div class="relative bg-white border border-platinum-200 rounded-3xl p-8 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xl shadow-lg shadow-brand-500/30">3</div>
+                <h3 class="font-display text-xl font-bold mt-5">Mulai Operasional</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Tagih SPP, kelola tugas, buka pendaftaran PPDB. Semua tercatat otomatis dan bisa dilihat real-time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== UNTUK SIAPA ============== -->
+<section class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <div class="lg:sticky lg:top-24">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">
+                    👥 UNTUK SIAPA
+                </div>
+                <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Dirancang untuk semua orang di sekolah.</h2>
+                <p class="mt-4 text-ink-500 text-lg">Tiap peran punya tampilan dan fitur yang pas. Tidak perlu pelatihan rumit.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 transition">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">🏫</div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Kepala Sekolah & Admin</h3>
+                            <p class="mt-2 text-ink-500 text-sm leading-relaxed">Pantau jumlah siswa, tunggakan SPP, kinerja guru, dan kemajuan PPDB dari satu dashboard. Laporan otomatis tiap akhir bulan.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Laporan keuangan</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Manajemen guru</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Statistik siswa</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 transition">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">👩‍🏫</div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Guru & Wali Kelas</h3>
+                            <p class="mt-2 text-ink-500 text-sm leading-relaxed">Input nilai, upload materi, beri tugas, dan pantau kehadiran siswa. Komunikasi dengan wali murid jadi satu tempat.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Input nilai</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Tugas digital</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Absensi cepat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 transition">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">💰</div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Tata Usaha & Bendahara</h3>
+                            <p class="mt-2 text-ink-500 text-sm leading-relaxed">Buat tagihan SPP, terima bukti bayar, kirim pengingat ke wali murid. Inventaris ATK & barang sekolah otomatis tercatat.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Tagihan otomatis</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Stok ATK</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Kuitansi digital</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 transition">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">🎓</div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Calon Siswa & Wali Murid</h3>
+                            <p class="mt-2 text-ink-500 text-sm leading-relaxed">Daftar PPDB online, lihat status, bayar SPP, dan pantau nilai anak — semua dari HP. Transparan, kapan saja.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Pendaftaran online</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Bayar SPP</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Cek nilai</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== HARGA ============== -->
+<section id="harga" class="py-24 lg:py-32 bg-platinum-50">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">💰 HARGA TRANSPARAN</div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Mulai gratis, scale sesuai kebutuhan.</h2>
+            <p class="mt-4 text-ink-500 text-lg">Harga jujur tanpa biaya tersembunyi. Batalkan kapan saja.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <!-- Starter -->
+            <div class="bg-white border border-platinum-200 rounded-3xl p-8">
+                <div class="text-sm font-semibold text-ink-500">Starter</div>
+                <div class="mt-3 flex items-baseline gap-1">
+                    <span class="font-display text-5xl font-bold">Rp 0</span>
+                    <span class="text-ink-500 text-sm">/bulan</span>
+                </div>
+                <p class="mt-2 text-sm text-ink-500">Untuk sekolah kecil yang baru memulai digitalisasi.</p>
+                <a href="#cta" class="block text-center mt-6 bg-platinum-100 hover:bg-platinum-200 text-ink-900 font-semibold py-3 rounded-full transition">Mulai Gratis</a>
+                <ul class="mt-6 space-y-3 text-sm">
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Hingga 100 siswa</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>3 user (admin/guru)</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Data siswa & SPP</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Laporan dasar</li>
+                </ul>
+            </div>
+            <!-- Pro -->
+            <div class="relative bg-brand-900 text-white border-2 border-brand-500 rounded-3xl p-8 shadow-2xl shadow-brand-500/20 md:scale-105">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full">PALING POPULER</div>
+                <div class="text-sm font-semibold text-brand-300">Pro</div>
+                <div class="mt-3 flex items-baseline gap-1">
+                    <span class="font-display text-5xl font-bold">Rp 499rb</span>
+                    <span class="text-white/60 text-sm">/bulan</span>
+                </div>
+                <p class="mt-2 text-sm text-white/70">Untuk sekolah berkembang dengan fitur lengkap.</p>
+                <a href="#cta" class="block text-center mt-6 bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3 rounded-full transition">Coba 30 Hari Gratis</a>
+                <ul class="mt-6 space-y-3 text-sm">
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Hingga 1.000 siswa</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>User tak terbatas</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>PPDB online</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Inventaris & ATK</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Notifikasi WA wali murid</li>
+                </ul>
+            </div>
+            <!-- Enterprise -->
+            <div class="bg-white border border-platinum-200 rounded-3xl p-8">
+                <div class="text-sm font-semibold text-ink-500">Enterprise</div>
+                <div class="mt-3 flex items-baseline gap-1">
+                    <span class="font-display text-5xl font-bold">Custom</span>
+                </div>
+                <p class="mt-2 text-sm text-ink-500">Untuk yayasan multi-cabang sekolah.</p>
+                <a href="#cta" class="block text-center mt-6 bg-platinum-100 hover:bg-platinum-200 text-ink-900 font-semibold py-3 rounded-full transition">Hubungi Sales</a>
+                <ul class="mt-6 space-y-3 text-sm">
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Siswa tak terbatas</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Multi-cabang sekolah</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>API & integrasi Dapodik</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Prioritas support 24/7</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== TESTIMONI ============== -->
+<section class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">💬 KATA MEREKA</div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Dipercaya kepala sekolah di Indonesia.</h2>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+            <div class="bg-white border border-platinum-200 rounded-3xl p-7">
+                <div class="flex gap-0.5 text-amber-400">★★★★★</div>
+                <p class="mt-4 text-ink-700 leading-relaxed">"PPDB tahun ini paling lancar. Wali murid daftar dari rumah, tim kami tinggal verifikasi. Hemat banyak waktu dan kertas."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">PD</div>
+                    <div>
+                        <div class="font-semibold text-sm">Pak Dwi</div>
+                        <div class="text-xs text-ink-500">Kepsek SMA Tunas Bangsa, Yogyakarta</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white border border-platinum-200 rounded-3xl p-7">
+                <div class="flex gap-0.5 text-amber-400">★★★★★</div>
+                <p class="mt-4 text-ink-700 leading-relaxed">"Tunggakan SPP turun drastis. Notifikasi WA otomatis ke orang tua bikin pembayaran jadi lebih disiplin."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">BR</div>
+                    <div>
+                        <div class="font-semibold text-sm">Bu Ratih</div>
+                        <div class="text-xs text-ink-500">Bendahara SMP Harapan, Semarang</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white border border-platinum-200 rounded-3xl p-7">
+                <div class="flex gap-0.5 text-amber-400">★★★★★</div>
+                <p class="mt-4 text-ink-700 leading-relaxed">"Input nilai dan absensi sekarang dari HP. Guru-guru di sekolah saya senang sekali, kerjaan jadi lebih ringan."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">PA</div>
+                    <div>
+                        <div class="font-semibold text-sm">Pak Anwar</div>
+                        <div class="text-xs text-ink-500">Wakasek Kurikulum SMA Mulia, Bekasi</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section id="faq" class="py-24 lg:py-32 bg-platinum-50">
+    <div class="max-w-4xl mx-auto px-5 lg:px-8">
+        <div class="text-center">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">❓ FAQ</div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Pertanyaan yang sering ditanyakan.</h2>
+        </div>
+        <div class="mt-12 space-y-3">
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition" open>
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Apakah data siswa & sekolah saya aman?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Sangat aman. Data tersimpan terenkripsi di Cloudflare D1 dengan backup otomatis harian. Tiap sekolah datanya terisolasi sepenuhnya, tidak akan tercampur dengan sekolah lain.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Bisa untuk sekolah SMP dan SMA dalam satu yayasan?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Bisa. Sistem mendukung multi-jenjang dalam satu yayasan. SPP, kurikulum, dan laporan otomatis terpisah per jenjang dengan dashboard konsolidasi untuk kepala yayasan.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Apa data dari sistem lama bisa dipindahkan?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Bisa. Kami support import dari Excel/CSV. Tim kami juga siap membantu migrasi data dari Dapodik atau sistem lama tanpa biaya tambahan.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Bagaimana kalau guru atau wali murid kurang paham teknologi?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Tampilan kami dirancang sangat sederhana, mirip aplikasi WhatsApp. Kami sediakan video tutorial bahasa Indonesia dan pendampingan onboarding gratis selama 1 bulan pertama.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Apakah PPDB online bisa dibuka untuk umum?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Tentu. Sekolah dapat link publik unik (misal sekolahanda.sekolahos.id/ppdb) yang bisa dibagikan ke calon siswa. Form bisa di-customize sesuai kebutuhan tiap sekolah.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section id="cta" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="relative overflow-hidden bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 rounded-[36px] p-10 lg:p-20 text-center">
+            <div class="absolute inset-0 bg-dots opacity-30"></div>
+            <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+
+            <div class="relative max-w-3xl mx-auto text-white">
+                <h2 class="font-display text-4xl md:text-6xl font-bold leading-tight">Saatnya sekolah kamu naik kelas.</h2>
+                <p class="mt-5 text-white/90 text-lg">Gabung lebih dari 100 sekolah yang sudah modernisasi dengan SekolahOS. Coba gratis 30 hari, tanpa kartu kredit.</p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="#" class="inline-flex justify-center items-center gap-2 bg-white text-brand-700 font-semibold px-7 py-4 rounded-full hover:bg-platinum-50 transition">
+                        Mulai 30 Hari Gratis
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#" class="inline-flex justify-center items-center gap-2 bg-white/10 backdrop-blur border border-white/30 text-white font-semibold px-7 py-4 rounded-full hover:bg-white/20 transition">
+                        Demo dengan Tim Kami
+                    </a>
+                </div>
+                <div class="mt-8 text-sm text-white/70">⚡ Setup dalam 10 menit · 🔒 Data aman & terenkripsi · 🇮🇩 Support bahasa Indonesia</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="bg-brand-900 text-white/80">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+        <div class="grid md:grid-cols-4 gap-10">
+            <div class="md:col-span-2">
+                <a href="#" class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center text-white">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </span>
+                    <span class="font-display font-bold text-xl text-white">SekolahOS</span>
+                </a>
+                <p class="mt-4 text-sm leading-relaxed max-w-sm">Sistem manajemen sekolah SMP & SMA modern. Dibangun di atas Cloudflare untuk kecepatan dan keandalan global.</p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4">Produk</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#fitur" class="hover:text-white">Fitur</a></li>
+                    <li><a href="#harga" class="hover:text-white">Harga</a></li>
+                    <li><a href="#" class="hover:text-white">Portal Guru</a></li>
+                    <li><a href="#" class="hover:text-white">PPDB Online</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4">Perusahaan</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">Tentang Kami</a></li>
+                    <li><a href="#" class="hover:text-white">Blog</a></li>
+                    <li><a href="#" class="hover:text-white">Kontak</a></li>
+                    <li><a href="#" class="hover:text-white">Karir</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <div>© 2026 SekolahOS. All rights reserved.</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white">Syarat Layanan</a>
+                <a href="#" class="hover:text-white">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('section').forEach(s => { s.classList.add('reveal'); io.observe(s); });
+</script>
+
+</body>
+</html>

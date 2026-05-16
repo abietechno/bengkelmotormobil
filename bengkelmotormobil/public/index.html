@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Bengkel & Aki</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Sistem Kasir Bengkel & Aki</h1>
+        
+        <!-- Form Transaksi -->
+        <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+            <h2 class="text-xl font-semibold mb-4 text-gray-700">Input Transaksi (Kasir)</h2>
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <input id="plat" type="text" placeholder="Plat Nomor Mobil/Motor" class="border p-2 rounded">
+                <input id="item" type="text" placeholder="Nama Aki / Layanan Jasa" class="border p-2 rounded">
+                <input id="total" type="number" placeholder="Total Biaya (Rp)" class="border p-2 rounded">
+            </div>
+            <button onclick="simpanTransaksi()" class="bg-blue-600 text-white px-4 py-2 rounded font-bold hover:bg-blue-700 cursor-pointer">
+                Simpan (Offline)
+            </button>
+        </div>
+
+        <!-- Status Sinkronisasi -->
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded mb-6 flex justify-between items-center">
+            <div>
+                <p class="text-amber-700 font-medium">Data di Antrean Lokal (Belum Sinkron): <span id="count-antrean" class="font-bold">0</span></p>
+            </div>
+            <button onclick="sinkronisasiKeCloud()" class="bg-amber-600 text-white px-4 py-1.5 rounded font-medium hover:bg-amber-700 cursor-pointer">
+                Sinkronkan ke Server
+            </button>
+        </div>
+
+        <!-- Log Transaksi Lokal -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold mb-4 text-gray-700">Riwayat Transaksi di Perangkat Ini</h2>
+            <ul id="daftar-transaksi" class="divide-y divide-gray-200"></ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

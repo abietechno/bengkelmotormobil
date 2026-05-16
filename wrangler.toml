@@ -1,0 +1,8 @@
+name = "bengkelmobilmotor"
+compatibility_date = "2026-05-16"
+
+# Jika nanti pakai Cloudflare D1, binding database ditaruh di sini
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "bengkel-db"
+# database_id = "xxxx-xxxx-xxxx"

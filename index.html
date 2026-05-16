@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BengkelDW — SaaS manajemen bengkel mobil & motor. Kasir, inventory aki & sparepart, jasa montir, dan riwayat kendaraan dalam satu aplikasi." />
+    <title>BengkelDW — Sistem Manajemen Bengkel Mobil & Motor Modern</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind v4 Browser -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            /* Emerald Green palette — primary = #059669 */
+            --color-brand-50:  #ECFDF5;
+            --color-brand-100: #D1FAE5;
+            --color-brand-200: #A7F3D0;
+            --color-brand-300: #6EE7B7;
+            --color-brand-400: #34D399;
+            --color-brand-500: #059669;  /* Emerald — primary */
+            --color-brand-600: #047857;
+            --color-brand-700: #065F46;
+            --color-brand-800: #064E3B;
+            --color-brand-900: #022C22;
+
+            /* Platinum & neutrals */
+            --color-platinum-50:  #F8FAFC;
+            --color-platinum-100: #F1F5F9;
+            --color-platinum-200: #E2E8F0;  /* Platinum */
+            --color-platinum-300: #CBD5E1;
+
+            --color-ink-900: #0F172A;
+            --color-ink-700: #334155;
+            --color-ink-500: #64748B;
+
+            --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui;
+            --font-sans: "Inter", ui-sans-serif, system-ui;
+        }
+        body { font-family: var(--font-sans); color: var(--color-ink-900); background: #FFFFFF; }
+        h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+        /* Subtle dotted bg */
+        .bg-dots {
+            background-image: radial-gradient(rgba(5,150,105,0.18) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+        .bg-grid {
+            background-image:
+              linear-gradient(rgba(5,150,105,0.07) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(5,150,105,0.07) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glow {
+            box-shadow: 0 30px 80px -20px rgba(5,150,105,0.4);
+        }
+        .ring-platinum { box-shadow: inset 0 0 0 1px var(--color-platinum-200); }
+        .marquee-track {
+            animation: marquee 28s linear infinite;
+        }
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .reveal { opacity: 0; transform: translateY(16px); transition: all .7s ease; }
+        .reveal.in { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-white antialiased">
+
+<!-- ============== NAVBAR ============== -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-platinum-200">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+            <span class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/30">
+                <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+            </span>
+            <span class="font-display font-bold text-xl tracking-tight">BengkelDW</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-700">
+            <a href="#fitur" class="hover:text-brand-600">Fitur</a>
+            <a href="#unggulan" class="hover:text-brand-600">Unggulan</a>
+            <a href="#cara-kerja" class="hover:text-brand-600">Cara Kerja</a>
+            <a href="#harga" class="hover:text-brand-600">Harga</a>
+            <a href="#faq" class="hover:text-brand-600">FAQ</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <a href="#" class="hidden sm:inline-flex text-sm font-semibold text-ink-700 px-4 py-2 hover:text-brand-600">Masuk</a>
+            <a href="#cta" class="inline-flex items-center gap-1.5 text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white px-4 py-2.5 rounded-full shadow-sm shadow-brand-500/30 transition">
+                Coba Gratis
+                <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+    </nav>
+</header>
+
+<!-- ============== HERO ============== -->
+<section class="relative overflow-hidden bg-white">
+    <div class="absolute inset-0 bg-grid opacity-50"></div>
+    <div class="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-brand-200/40 blur-3xl"></div>
+    <div class="absolute -bottom-40 -left-32 w-[420px] h-[420px] rounded-full bg-brand-100/60 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-20 pb-24 lg:pt-28 lg:pb-32">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+                <span class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 text-xs font-semibold px-3 py-1.5 rounded-full border border-brand-100">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                    Versi Beta — Sedang Dibuka untuk Bengkel Pilihan
+                </span>
+                <h1 class="mt-5 text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] text-ink-900">
+                    Kelola bengkel mobil & motor
+                    <span class="text-brand-500">tanpa ribet.</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-ink-700 max-w-2xl leading-relaxed">
+                    Kasir, stok aki & sparepart, jasa montir, sampai riwayat servis tiap kendaraan — semua di satu aplikasi cloud, jalan offline, dan siap untuk multi-cabang.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a href="#cta" class="inline-flex justify-center items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-semibold px-6 py-3.5 rounded-full glow transition">
+                        Mulai 14 Hari Gratis
+                        <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#cara-kerja" class="inline-flex justify-center items-center gap-2 bg-white border border-platinum-200 hover:border-brand-300 text-ink-900 font-semibold px-6 py-3.5 rounded-full transition shadow-sm">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Lihat Demo 90 Detik
+                    </a>
+                </div>
+
+                <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm text-ink-700">
+                    <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tanpa kartu kredit</div>
+                    <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Setup 5 menit</div>
+                    <div class="flex items-center gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Dukungan WhatsApp</div>
+                </div>
+            </div>
+
+            <!-- Hero Mockup -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative mx-auto max-w-md">
+                    <div class="absolute -inset-6 bg-gradient-to-br from-brand-200/60 to-brand-500/10 rounded-[36px] blur-2xl"></div>
+                    <div class="relative bg-white border border-platinum-200 rounded-3xl shadow-2xl shadow-brand-500/10 p-5">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <div class="text-xs font-semibold text-brand-600 uppercase tracking-wider">Dashboard</div>
+                                <div class="font-display font-bold text-xl">Halo, Bengkel Jaya 👋</div>
+                            </div>
+                            <div class="w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-bold text-sm">BJ</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div class="bg-brand-50 rounded-2xl p-4">
+                                <div class="text-[11px] font-medium text-brand-700">Pendapatan Hari Ini</div>
+                                <div class="font-display font-bold text-2xl text-ink-900 mt-1">Rp 4,2jt</div>
+                                <div class="text-[11px] text-brand-700 mt-1">▲ 18%</div>
+                            </div>
+                            <div class="bg-platinum-100 rounded-2xl p-4">
+                                <div class="text-[11px] font-medium text-ink-500">Order Aktif</div>
+                                <div class="font-display font-bold text-2xl text-ink-900 mt-1">12</div>
+                                <div class="text-[11px] text-ink-500 mt-1">3 menunggu montir</div>
+                            </div>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center gap-3 p-3 rounded-xl border border-platinum-200 hover:border-brand-300 transition">
+                                <div class="w-9 h-9 rounded-lg bg-brand-500 text-white flex items-center justify-center text-xs font-bold">B 1234 ZX</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-semibold truncate">Ganti Aki GS Astra NS40</div>
+                                    <div class="text-[11px] text-ink-500">Montir: Pak Budi · selesai 14:20</div>
+                                </div>
+                                <div class="text-sm font-bold text-brand-600">Rp 850rb</div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl border border-platinum-200">
+                                <div class="w-9 h-9 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs font-bold">D 9087 AB</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-semibold truncate">Servis Ringan + Ganti Oli</div>
+                                    <div class="text-[11px] text-ink-500">Montir: Pak Joko · sedang dikerjakan</div>
+                                </div>
+                                <div class="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded-full">⏱ Proses</div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl border border-platinum-200">
+                                <div class="w-9 h-9 rounded-lg bg-sky-500 text-white flex items-center justify-center text-xs font-bold">F 5511 KL</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-semibold truncate">Kampas Rem Depan + Tune Up</div>
+                                    <div class="text-[11px] text-ink-500">Antrean #4</div>
+                                </div>
+                                <div class="text-[11px] font-semibold text-sky-600 bg-sky-50 px-2 py-1 rounded-full">Antri</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating mobile -->
+                    <div class="hidden md:block absolute -left-12 -bottom-10 w-44 bg-brand-900 rounded-[28px] p-2 shadow-2xl rotate-[-6deg]">
+                        <div class="bg-white rounded-[22px] p-3">
+                            <div class="text-[10px] font-semibold text-brand-600">APP MONTIR</div>
+                            <div class="font-display font-bold text-sm mt-1">Tugas Hari Ini</div>
+                            <div class="mt-2 space-y-1.5">
+                                <div class="text-[10px] bg-brand-50 text-brand-800 rounded-md px-2 py-1">✓ B 1234 ZX</div>
+                                <div class="text-[10px] bg-amber-50 text-amber-800 rounded-md px-2 py-1">⏱ D 9087 AB</div>
+                                <div class="text-[10px] bg-platinum-100 text-ink-700 rounded-md px-2 py-1">○ F 5511 KL</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== TRUST / STATS ============== -->
+<section class="border-y border-platinum-200 bg-platinum-50">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">500+</div>
+                <div class="text-sm text-ink-500 mt-1">Bengkel target tahun pertama</div>
+            </div>
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">10rb+</div>
+                <div class="text-sm text-ink-500 mt-1">SKU sparepart siap import</div>
+            </div>
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">99.9%</div>
+                <div class="text-sm text-ink-500 mt-1">Uptime di Cloudflare</div>
+            </div>
+            <div>
+                <div class="font-display text-3xl md:text-4xl font-bold text-brand-600">24/7</div>
+                <div class="text-sm text-ink-500 mt-1">Akses cloud, dari mana saja</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FITUR UTAMA ============== -->
+<section id="fitur" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>FITUR LENGKAP
+            </div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">
+                Semua yang dibutuhkan bengkel modern,
+                <span class="text-brand-500">dalam satu platform.</span>
+            </h2>
+            <p class="mt-4 text-ink-500 text-lg">Dari bengkel kecil sampai jaringan multi-cabang. Tanpa instalasi, tanpa server sendiri.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Card 1 -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Dashboard Multi-Tenant</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Satu akun untuk banyak cabang bengkel. Data terpisah aman, laporan tergabung dalam satu layar.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Stok Aki & Sparepart</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Pantau stok aki, oli, kampas rem, busi, sampai item kecil. Notifikasi otomatis saat stok menipis.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Manajemen Jasa Montir</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Atur work order, tugaskan ke montir, lacak status pengerjaan, dan hitung komisi otomatis tiap akhir periode.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Riwayat Kendaraan</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Cukup masukkan plat nomor, langsung muncul histori servis lengkap: ganti oli, sparepart, kapan terakhir tune-up.</p>
+            </div>
+            <!-- Card 5 -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">Multi-User & Role</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Login terpisah untuk pemilik, kasir, dan montir. Tiap role punya hak akses yang sesuai tugasnya.</p>
+            </div>
+            <!-- Card 6 -->
+            <div class="group bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 hover:shadow-xl hover:shadow-brand-500/5 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white flex items-center justify-center mb-5 group-hover:scale-110 transition">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <h3 class="font-display text-xl font-bold">App Kasir & Tablet</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Aplikasi mobile untuk kasir di counter dan tablet untuk montir di workshop. Sinkron real-time ke cloud.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FITUR UNGGULAN (BIG SHOWCASE) ============== -->
+<section id="unggulan" class="relative py-24 lg:py-32 bg-ink-900 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-dots opacity-30"></div>
+    <div class="absolute -top-40 right-0 w-[600px] h-[600px] rounded-full bg-brand-500/20 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-300 bg-brand-500/10 px-3 py-1.5 rounded-full border border-brand-500/30">
+                ⭐ FITUR ANDALAN
+            </div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">
+                Yang bikin BengkelDW
+                <span class="text-brand-400">beda dari yang lain.</span>
+            </h2>
+        </div>
+
+        <div class="mt-16 grid lg:grid-cols-2 gap-8">
+            <!-- Big card 1 -->
+            <div class="lg:row-span-2 bg-gradient-to-br from-brand-500 to-brand-700 rounded-3xl p-8 lg:p-10 relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="relative">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur text-white text-xs font-semibold px-3 py-1.5 rounded-full">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+                        OFFLINE-FIRST
+                    </div>
+                    <h3 class="font-display text-3xl md:text-4xl font-bold mt-6 leading-tight">Internet mati? Bengkel tetap jalan.</h3>
+                    <p class="mt-4 text-white/85 leading-relaxed">Kasir tetap bisa input transaksi tanpa internet. Data tersimpan aman di perangkat dan otomatis tersinkron ke cloud begitu jaringan kembali.</p>
+                    <div class="mt-8 grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
+                            <div class="font-display font-bold text-2xl">0ms</div>
+                            <div class="text-[11px] text-white/70 mt-1">Delay input</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
+                            <div class="font-display font-bold text-2xl">Auto</div>
+                            <div class="text-[11px] text-white/70 mt-1">Sync</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur rounded-2xl p-4">
+                            <div class="font-display font-bold text-2xl">100%</div>
+                            <div class="text-[11px] text-white/70 mt-1">Aman</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white/5 backdrop-blur border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center mb-5">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold">Edge Network Cloudflare</h3>
+                <p class="mt-3 text-white/70 leading-relaxed">Dijalankan di 300+ data center global. Akses dashboard cepat dari Sabang sampai Merauke, tanpa lag.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white/5 backdrop-blur border border-white/10 rounded-3xl p-8 hover:bg-white/10 transition">
+                <div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center mb-5">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h3 class="font-display text-2xl font-bold">Pelanggan Loyal Otomatis</h3>
+                <p class="mt-3 text-white/70 leading-relaxed">Sistem mengenali kendaraan repeat order. Reminder ganti oli & servis berkala otomatis terkirim ke pelanggan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== CARA KERJA ============== -->
+<section id="cara-kerja" class="py-24 lg:py-32 bg-platinum-50">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">
+                🚀 MUDAH DIPAKAI
+            </div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Tiga langkah, bengkel siap online.</h2>
+            <p class="mt-4 text-ink-500 text-lg">Tidak perlu programmer, tidak perlu server. Hari ini daftar, besok sudah jualan.</p>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-3 gap-6 relative">
+            <!-- Connector line -->
+            <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-brand-200 to-transparent"></div>
+
+            <div class="relative bg-white border border-platinum-200 rounded-3xl p-8 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xl shadow-lg shadow-brand-500/30">1</div>
+                <h3 class="font-display text-xl font-bold mt-5">Daftar Bengkel</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Isi nama bengkel, alamat, dan jenis layanan (mobil/motor/keduanya). Selesai dalam 2 menit.</p>
+            </div>
+            <div class="relative bg-white border border-platinum-200 rounded-3xl p-8 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xl shadow-lg shadow-brand-500/30">2</div>
+                <h3 class="font-display text-xl font-bold mt-5">Tambah Tim & Stok</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Undang kasir & montir, import data sparepart dari Excel atau pilih dari katalog kami.</p>
+            </div>
+            <div class="relative bg-white border border-platinum-200 rounded-3xl p-8 text-center">
+                <div class="w-12 h-12 mx-auto rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xl shadow-lg shadow-brand-500/30">3</div>
+                <h3 class="font-display text-xl font-bold mt-5">Mulai Transaksi</h3>
+                <p class="mt-2 text-ink-500 text-sm leading-relaxed">Buka app kasir di tablet atau HP. Setiap transaksi otomatis tercatat di histori kendaraan.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== UNTUK SIAPA ============== -->
+<section class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <div class="lg:sticky lg:top-24">
+                <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">
+                    👥 UNTUK SIAPA
+                </div>
+                <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Dirancang untuk semua orang di bengkel kamu.</h2>
+                <p class="mt-4 text-ink-500 text-lg">Tiap role punya tampilan dan fitur yang pas. Tidak perlu pelatihan rumit.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 transition">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">👔</div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Pemilik / Manajer</h3>
+                            <p class="mt-2 text-ink-500 text-sm leading-relaxed">Pantau pendapatan harian, stok kritis, dan performa montir dari mana saja. Laporan real-time, tanpa nunggu kasir tutup buku.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Laporan keuangan</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Multi-cabang</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Komisi montir</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 transition">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">💳</div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Kasir</h3>
+                            <p class="mt-2 text-ink-500 text-sm leading-relaxed">Input transaksi cepat, cetak struk, dan cek stok dalam hitungan detik. Tetap lancar walau internet lemot.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Offline ready</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Cetak struk</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Cari plat cepat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-platinum-200 rounded-3xl p-7 hover:border-brand-300 transition">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl shrink-0">🔧</div>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">Montir</h3>
+                            <p class="mt-2 text-ink-500 text-sm leading-relaxed">Lihat antrean kerja, ceklist sparepart yang dipakai, dan update progres dari tablet di workshop. Komisi auto ke-track.</p>
+                            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Antrean tugas</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Track komisi</span>
+                                <span class="bg-platinum-100 px-2.5 py-1 rounded-full">Foto bukti kerja</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== HARGA ============== -->
+<section id="harga" class="py-24 lg:py-32 bg-platinum-50">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">💰 HARGA TRANSPARAN</div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Mulai gratis, scale sesuai bengkelmu.</h2>
+            <p class="mt-4 text-ink-500 text-lg">Harga jujur tanpa biaya tersembunyi. Batalkan kapan saja.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            <!-- Starter -->
+            <div class="bg-white border border-platinum-200 rounded-3xl p-8">
+                <div class="text-sm font-semibold text-ink-500">Starter</div>
+                <div class="mt-3 flex items-baseline gap-1">
+                    <span class="font-display text-5xl font-bold">Rp 0</span>
+                    <span class="text-ink-500 text-sm">/bulan</span>
+                </div>
+                <p class="mt-2 text-sm text-ink-500">Untuk bengkel solo yang baru mulai.</p>
+                <a href="#cta" class="block text-center mt-6 bg-platinum-100 hover:bg-platinum-200 text-ink-900 font-semibold py-3 rounded-full transition">Mulai Gratis</a>
+                <ul class="mt-6 space-y-3 text-sm">
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 cabang, 2 user</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>100 transaksi/bulan</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Inventory dasar</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Riwayat kendaraan</li>
+                </ul>
+            </div>
+            <!-- Pro -->
+            <div class="relative bg-ink-900 text-white border-2 border-brand-500 rounded-3xl p-8 shadow-2xl shadow-brand-500/20 md:scale-105">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full">PALING POPULER</div>
+                <div class="text-sm font-semibold text-brand-300">Pro</div>
+                <div class="mt-3 flex items-baseline gap-1">
+                    <span class="font-display text-5xl font-bold">Rp 199rb</span>
+                    <span class="text-white/60 text-sm">/bulan</span>
+                </div>
+                <p class="mt-2 text-sm text-white/70">Untuk bengkel berkembang.</p>
+                <a href="#cta" class="block text-center mt-6 bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3 rounded-full transition">Coba 14 Hari Gratis</a>
+                <ul class="mt-6 space-y-3 text-sm">
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 cabang, user tak terbatas</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Transaksi tak terbatas</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>App montir & kasir</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Komisi montir otomatis</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Reminder pelanggan WA</li>
+                </ul>
+            </div>
+            <!-- Business -->
+            <div class="bg-white border border-platinum-200 rounded-3xl p-8">
+                <div class="text-sm font-semibold text-ink-500">Business</div>
+                <div class="mt-3 flex items-baseline gap-1">
+                    <span class="font-display text-5xl font-bold">Rp 499rb</span>
+                    <span class="text-ink-500 text-sm">/bulan</span>
+                </div>
+                <p class="mt-2 text-sm text-ink-500">Untuk jaringan multi-cabang.</p>
+                <a href="#cta" class="block text-center mt-6 bg-platinum-100 hover:bg-platinum-200 text-ink-900 font-semibold py-3 rounded-full transition">Hubungi Sales</a>
+                <ul class="mt-6 space-y-3 text-sm">
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Cabang tak terbatas</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Laporan konsolidasi</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>API integrasi</li>
+                    <li class="flex gap-2"><svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Prioritas support 24/7</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== TESTIMONI ============== -->
+<section class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">💬 KATA MEREKA</div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Dipercaya pemilik bengkel di Indonesia.</h2>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+            <div class="bg-white border border-platinum-200 rounded-3xl p-7">
+                <div class="flex gap-0.5 text-amber-400">★★★★★</div>
+                <p class="mt-4 text-ink-700 leading-relaxed">"Stok aki sekarang nggak pernah salah hitung lagi. Kasir saya bisa lihat sisa langsung, pelanggan nggak nunggu lama."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">PA</div>
+                    <div>
+                        <div class="font-semibold text-sm">Pak Andre</div>
+                        <div class="text-xs text-ink-500">Bengkel Aki Jaya, Bekasi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white border border-platinum-200 rounded-3xl p-7">
+                <div class="flex gap-0.5 text-amber-400">★★★★★</div>
+                <p class="mt-4 text-ink-700 leading-relaxed">"Riwayat kendaraan ini juara. Pelanggan repeat order makin gampang, tinggal ketik plat udah keluar semua histori-nya."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">BS</div>
+                    <div>
+                        <div class="font-semibold text-sm">Bu Siska</div>
+                        <div class="text-xs text-ink-500">Motor Center, Bandung</div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white border border-platinum-200 rounded-3xl p-7">
+                <div class="flex gap-0.5 text-amber-400">★★★★★</div>
+                <p class="mt-4 text-ink-700 leading-relaxed">"Hitung komisi montir tiap akhir bulan dulu pusing. Sekarang otomatis, montir juga makin semangat karena transparan."</p>
+                <div class="mt-6 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-700 font-bold flex items-center justify-center">PR</div>
+                    <div>
+                        <div class="font-semibold text-sm">Pak Rudi</div>
+                        <div class="text-xs text-ink-500">Auto Service, Surabaya</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section id="faq" class="py-24 lg:py-32 bg-platinum-50">
+    <div class="max-w-4xl mx-auto px-5 lg:px-8">
+        <div class="text-center">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1.5 rounded-full border border-brand-100">❓ FAQ</div>
+            <h2 class="mt-5 text-4xl md:text-5xl font-bold leading-tight">Pertanyaan yang sering ditanyakan.</h2>
+        </div>
+        <div class="mt-12 space-y-3">
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition" open>
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Apakah data bengkel saya aman?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Sangat aman. Data disimpan aman di komputer anda atau melalui cloud, dengan backup otomatis dan akses berbasis role. Data tiap bengkel terisolasi sepenuhnya.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Bisa dipakai untuk bengkel mobil dan motor sekaligus?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Bisa. Sistem mendukung kategori kendaraan campuran. Jenis layanan, sparepart, dan laporan otomatis terpisah berdasarkan tipe kendaraan.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Butuh hardware khusus?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Tidak. Cukup HP atau tablet Android/iOS untuk kasir & montir, dan komputer/laptop untuk pemilik. Printer thermal opsional bila ingin cetak struk.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Bagaimana kalau internet di bengkel sering putus?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Aplikasi kasir kami offline-first. Transaksi tetap bisa diinput, tersimpan di perangkat, dan otomatis tersinkron begitu internet kembali normal.</p>
+            </details>
+            <details class="group bg-white border border-platinum-200 rounded-2xl p-6 hover:border-brand-300 transition">
+                <summary class="flex justify-between items-center cursor-pointer font-semibold text-lg">
+                    Bisa import data sparepart yang sudah ada?
+                    <svg viewBox="0 0 24 24" class="w-5 h-5 text-brand-500 group-open:rotate-180 transition" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <p class="mt-4 text-ink-700 leading-relaxed">Bisa. Import dari Excel/CSV dalam sekali klik, atau pakai katalog kami yang sudah berisi 10rb+ SKU aki, oli, dan sparepart umum.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FINAL CTA ============== -->
+<section id="cta" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="relative overflow-hidden bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 rounded-[36px] p-10 lg:p-20 text-center">
+            <div class="absolute inset-0 bg-dots opacity-30"></div>
+            <div class="absolute -top-20 -right-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+
+            <div class="relative max-w-3xl mx-auto text-white">
+                <h2 class="font-display text-4xl md:text-6xl font-bold leading-tight">Siap bawa bengkel kamu naik kelas?</h2>
+                <p class="mt-5 text-white/85 text-lg">Gabung lebih dari 500 bengkel yang sudah modernisasi dengan BengkelDW. Coba gratis 14 hari, tanpa kartu kredit.</p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="#" class="inline-flex justify-center items-center gap-2 bg-white text-brand-700 font-semibold px-7 py-4 rounded-full hover:bg-platinum-50 transition">
+                        Mulai 14 Hari Gratis
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#" class="inline-flex justify-center items-center gap-2 bg-white/10 backdrop-blur border border-white/30 text-white font-semibold px-7 py-4 rounded-full hover:bg-white/20 transition">
+                        Chat WhatsApp Sales
+                    </a>
+                </div>
+                <div class="mt-8 text-sm text-white/70">⚡ Setup dalam 5 menit · 🔒 Data aman & terenkripsi · 💬 Support bahasa Indonesia</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer class="bg-ink-900 text-white/80">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16">
+        <div class="grid md:grid-cols-4 gap-10">
+            <div class="md:col-span-2">
+                <a href="#" class="flex items-center gap-2">
+                    <span class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center text-white">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </span>
+                    <span class="font-display font-bold text-xl text-white">BengkelDW</span>
+                </a>
+                <p class="mt-4 text-sm leading-relaxed max-w-sm">Sistem manajemen bengkel mobil & motor modern yang 100% offline-ready, Laporan Data dan Stok anda lebih akurat dan detil. </p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4">Produk</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#fitur" class="hover:text-white">Fitur</a></li>
+                    <li><a href="#harga" class="hover:text-white">Harga</a></li>
+                    <li><a href="#" class="hover:text-white">Aplikasi Kasir</a></li>
+                    <li><a href="#" class="hover:text-white">Aplikasi Montir</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-semibold text-white mb-4">Perusahaan</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white">Tentang Kami</a></li>
+                    <li><a href="#" class="hover:text-white">Blog</a></li>
+                    <li><a href="#" class="hover:text-white">Kontak</a></li>
+                    <li><a href="#" class="hover:text-white">Karir</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <div>© 2026 BengkelDW. Develop oleh abietech Solutions.</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white">Syarat Layanan</a>
+                <a href="#" class="hover:text-white">Kebijakan Privasi</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Reveal-on-scroll
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('section').forEach(s => { s.classList.add('reveal'); io.observe(s); });
+</script>
+
+</body>
+</html>
